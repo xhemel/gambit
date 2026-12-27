@@ -1,6 +1,7 @@
 ## [17.0.0-beta.6] - unreleased
 
 ### Fixed
+- Backslashes in labels, titles and descriptions survive saving and reopening NFG and EFG files.
 - `MixedBehaviorProfile.agent_liap_value` is now the correct Lyapunov function of the agent normal form.
 - Conversion of rational numbers to floating point is now accurate for numbers of small magnitude.  (#1276)
 

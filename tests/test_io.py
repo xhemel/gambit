@@ -166,6 +166,26 @@ def test_write_nfg():
     assert serialized_game[:3] == "NFG"
 
 
+@pytest.mark.parametrize(
+    "path, write, read",
+    [
+        ("profiles/coordination_4x4.nfg", gbt.StrategicGame.to_nfg, gbt.read_nfg),
+        ("mutation/two_player_tree.efg", gbt.ExtensiveGame.to_efg, gbt.read_efg),
+    ],
+)
+@pytest.mark.parametrize("label", [r"A\B", "end\\", r'a\"b', r"\\server\share"])
+def test_backslashes_roundtrip_in_labels(path, write, read, label):
+    game = games.read_from_file(path)
+    game.relabel_players({"Player 1": label})
+    restored = read(io.StringIO(write(game)))
+    assert restored.get_players() == game.get_players()
+
+
+def test_read_literal_backslash_before_ordinary_character():
+    text = r'NFG 1 R "\alpha" { "A" "B" } { 1 1 } 0 0'
+    assert gbt.read_nfg(io.StringIO(text)).title == r"\alpha"
+
+
 def test_write_efg_as_nfg():
     game = gbt.catalog.load("journals/econometrica/mckelveypalfrey1992/fig8_6move")
     result = f"""

@@ -40,9 +40,9 @@ textual labels. These are prominently used in the graphical interface,
 for example, and it is encouraged for users to assign nonempty text
 labels to objects if the game is going to be viewed in the graphical
 interface. In all cases, these labels are surrounded by the quotation
-character ("). The use of an explicit " character within a text label
-can be accomplished by preceding the embedded " characters with a
-backwards slash (\). Label text is encoded as UTF-8.
+character ("). Write ``\"`` for a quotation mark within a text label and
+``\\`` for a literal backslash. A backslash before any other character is
+preserved. Label text is encoded as UTF-8.
 This is an alternate version of the first line of the example file, in
 which the title of the game contains the term Bayesian game in
 quotation marks::

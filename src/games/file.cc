@@ -261,18 +261,21 @@ GameFileToken GameFileLexer::GetNextToken()
         if (m_file.eof() || !m_file.good()) {
           OnParseError("End of file encountered when reading string label");
         }
-        if (lastslash && a == '"') {
-          m_lastText += '"';
-        }
-        else if (lastslash) {
-          m_lastText += '\\';
+        if (lastslash) {
+          // std::quoted escapes both quotes and backslashes. Keep other escapes literal.
+          if (a != '"' && a != '\\') {
+            m_lastText += '\\';
+          }
           m_lastText += a;
+          lastslash = false;
         }
-        else if (a != '\\') {
+        else if (a == '\\') {
+          lastslash = true;
+        }
+        else {
           m_lastText += a;
         }
 
-        lastslash = (a == '\\');
         ReadChar(a);
       }
     }
